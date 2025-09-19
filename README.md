@@ -1,52 +1,36 @@
 #include <iostream>
 #include <string>
-#include <cstdlib>   
-#include <ctime> 
+#include <vector>
 
 
 using namespace std;
 
-void fun(int arr[], int size)
-{
-    for (int i = 0; i < size; i++)
-    {
-        int random = (rand() % 1000) + 1;
-        arr[i] = random;
+
+vector<unsigned long long> chash;
+
+
+
+unsigned long long fibonacci(int n){
+    if (n == 0)
+        return 0;
+    if (n == 1)
+        return 1;
+    if (chash[n] != -1){
+        return chash[n];
     }
+    chash[n] = fibonacci(n-1) + fibonacci(n-2);
+    return chash[n];
 }
 
-bool isPrime(int n)
-{
-    if (n <= 1) 
-    {
-        return false;
-    }
-    for (int i = 2; i < n; i++) 
-    {
-        if (n % i == 0) 
-        {
-            return false;
-        }
-    }
-    return true;
-}
 
-int main()
-{
-    int size;
-    cin >> size;      
-    srand(time(0));
-    int error[size];
-    fun(error, size);
-    for (int i = 0; i < size; i++)
-    {
-        cout << error[i] << " " << endl;
-        if (isPrime(error[i]) == 1){
-            cout << "chislo: " << error[i] << " - prostoe" << endl;}
+int main(){
+    
+    int n;
+    cout << "vvedite chislo n: ";
+    cin >> n;
 
-       
-            
-        
-    }
+    chash.assign(n + 1, -1);
+    
+    cout << "f(" << n << ") = " << fibonacci(n) << endl;
+    return 0;
 }
-# vicheslenie-chisla-fibonachi
